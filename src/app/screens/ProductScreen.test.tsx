@@ -10,6 +10,7 @@ test('opens a product from the list', async () => {
   await user.click(await screen.findByRole('link', { name: 'Desk lamp' }))
 
   expect(await screen.findByRole('heading', { level: 1, name: 'Desk lamp' })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: 'Desk lamp' })).toBeInTheDocument()
   expect(screen.getByText('A small lamp.')).toBeInTheDocument()
   expect(screen.getByText('$39.90')).toBeInTheDocument()
   expect(screen.getByText('Home')).toBeInTheDocument()

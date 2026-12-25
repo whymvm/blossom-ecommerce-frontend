@@ -8,7 +8,11 @@ export type Product = Readonly<{
   price: number
   category: Category
   stock: number
+  /** A full URL, or a path of this site. A product can have no photo. */
+  imageUrl?: string | null
 }>
+
+const isOptionalText = (value: unknown) => value === undefined || value === null || typeof value === 'string'
 
 /** Checks data from outside, because TypeScript only checks our own code. */
 const isProduct = (data: unknown): data is Product =>
@@ -25,7 +29,8 @@ const isProduct = (data: unknown): data is Product =>
   'category' in data &&
   isCategory(data.category) &&
   'stock' in data &&
-  typeof data.stock === 'number'
+  typeof data.stock === 'number' &&
+  (!('imageUrl' in data) || isOptionalText(data.imageUrl))
 
 const createWrongDataError = () => new ApiError({ detail: 'Something went wrong. Try again in a few minutes.' })
 

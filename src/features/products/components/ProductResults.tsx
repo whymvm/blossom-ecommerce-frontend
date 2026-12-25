@@ -42,13 +42,14 @@ export const ProductResults = ({ search }: ProductResultsProps) => {
 
       return (
         <ProductGrid>
-          {state.data.map(({ id, name, category, price, stock }) => (
+          {state.data.map(({ id, name, category, price, stock, imageUrl }) => (
             <ProductCard
               key={id}
               name={name}
               category={categoryLabels[category]}
               price={price}
               stock={stock}
+              imageUrl={imageUrl}
               href={`/products/${id}`}
             />
           ))}

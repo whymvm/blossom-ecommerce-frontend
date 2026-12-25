@@ -6,6 +6,7 @@ export const lamp = {
   price: 39.9,
   category: 'HOME',
   stock: 8,
+  imageUrl: '/images/products/desk-lamp.webp',
 }
 
 export const shoes = {
@@ -15,4 +16,5 @@ export const shoes = {
   price: 110,
   category: 'SPORTS',
   stock: 0,
+  imageUrl: null,
 }
