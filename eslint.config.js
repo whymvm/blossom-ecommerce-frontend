@@ -18,6 +18,16 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // Only arrow functions: `const name = () => {}`. The methods of a class are fine.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'FunctionDeclaration, :not(MethodDefinition) > FunctionExpression',
+          message: 'Use an arrow function: const name = () => {}',
+        },
+      ],
+    },
   },
   // Imports go one way: shared code -> features -> app.
   {

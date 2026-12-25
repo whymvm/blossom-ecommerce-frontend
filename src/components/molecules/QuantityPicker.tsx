@@ -12,7 +12,7 @@ type QuantityPickerProps = Readonly<{
 const buttonClasses =
   'size-10 cursor-pointer rounded-full text-base font-semibold text-navy data-disabled:cursor-not-allowed data-disabled:opacity-40 data-focus:outline-2 data-focus:outline-coral data-hover:bg-gray-200'
 
-export function QuantityPicker({ label, value, max, onChange }: QuantityPickerProps) {
+export const QuantityPicker = ({ label, value, max, onChange }: QuantityPickerProps) => {
   return (
     <fieldset aria-label={`Quantity of ${label}`} className="inline-flex items-center rounded-full bg-gray-100">
       <Button

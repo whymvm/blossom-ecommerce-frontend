@@ -1,5 +1,5 @@
 /** Only the drawing. The parent says in words what is loading. */
-export function Spinner() {
+export const Spinner = () => {
   return (
     <span
       aria-hidden="true"

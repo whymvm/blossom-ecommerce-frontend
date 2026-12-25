@@ -50,7 +50,7 @@ const emptyFilters = { name: '', category: '', minPrice: '', maxPrice: '' }
 
 const doNothing = () => {}
 
-function Section({ title, children }: Readonly<{ title: string; children: ReactNode }>) {
+const Section = ({ title, children }: Readonly<{ title: string; children: ReactNode }>) => {
   return (
     <section className="flex flex-col gap-6 border-t border-gray-200 py-10">
       <Heading level={2}>{title}</Heading>
@@ -59,7 +59,7 @@ function Section({ title, children }: Readonly<{ title: string; children: ReactN
   )
 }
 
-function Example({ name, children }: Readonly<{ name: string; children: ReactNode }>) {
+const Example = ({ name, children }: Readonly<{ name: string; children: ReactNode }>) => {
   return (
     <div className="flex flex-col gap-3">
       <Text>{name}</Text>
@@ -68,7 +68,7 @@ function Example({ name, children }: Readonly<{ name: string; children: ReactNod
   )
 }
 
-function Frame({ name, children }: Readonly<{ name: string; children: ReactNode }>) {
+const Frame = ({ name, children }: Readonly<{ name: string; children: ReactNode }>) => {
   return (
     <div className="flex flex-col gap-3">
       <Text>{name}</Text>
@@ -78,7 +78,7 @@ function Frame({ name, children }: Readonly<{ name: string; children: ReactNode 
 }
 
 /** Shows every component with example data. Only for development: it is not in the build. */
-export function DesignSystem() {
+export const DesignSystem = () => {
   const [quantity, setQuantity] = useState(2)
   const [filters, setFilters] = useState(emptyFilters)
 

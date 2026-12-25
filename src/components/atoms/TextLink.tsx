@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { Link, type LinkProps } from './Link'
 
-export function TextLink({ className, ...props }: LinkProps) {
+export const TextLink = ({ className, ...props }: LinkProps) => {
   return (
     <Link
       {...props}

@@ -3,7 +3,7 @@ import clsx from 'clsx'
 
 export type SelectProps = Readonly<Omit<HeadlessSelectProps, 'as' | 'className'> & { className?: string }>
 
-export function Select({ className, ...props }: SelectProps) {
+export const Select = ({ className, ...props }: SelectProps) => {
   return (
     <span className={clsx('relative block', className)}>
       <HeadlessSelect

@@ -13,7 +13,7 @@ type Level = keyof typeof sizes
 type HeadingProps = Readonly<ComponentProps<'h1'> & { level?: Level; size?: Level }>
 
 /** `level` is the HTML tag. `size` is the look, when it must be different from the tag. */
-export function Heading({ level = 1, size = level, className, ...props }: HeadingProps) {
+export const Heading = ({ level = 1, size = level, className, ...props }: HeadingProps) => {
   const Tag = `h${level}` as const
 
   return <Tag {...props} className={clsx('text-navy', sizes[size], className)} />

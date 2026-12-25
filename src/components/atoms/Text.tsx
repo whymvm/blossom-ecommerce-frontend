@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react'
 
 type TextProps = Readonly<ComponentProps<'p'> & { size?: 'sm' | 'base' }>
 
-export function Text({ size = 'sm', className, ...props }: TextProps) {
+export const Text = ({ size = 'sm', className, ...props }: TextProps) => {
   return (
     <p
       {...props}

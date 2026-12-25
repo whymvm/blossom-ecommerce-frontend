@@ -8,7 +8,7 @@ type AlertProps = Readonly<{
   action?: ReactNode
 }>
 
-export function Alert({ tone = 'danger', children, action }: AlertProps) {
+export const Alert = ({ tone = 'danger', children, action }: AlertProps) => {
   return (
     <div
       role={tone === 'danger' ? 'alert' : 'status'}

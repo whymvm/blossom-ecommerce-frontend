@@ -3,7 +3,7 @@ import clsx from 'clsx'
 type ProductImageProps = Readonly<{ name: string; className?: string }>
 
 /** The API has no product photos, so this shows the first letter of the name. */
-export function ProductImage({ name, className }: ProductImageProps) {
+export const ProductImage = ({ name, className }: ProductImageProps) => {
   return (
     <div
       aria-hidden="true"

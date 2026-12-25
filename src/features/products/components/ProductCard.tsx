@@ -15,7 +15,7 @@ type ProductCardProps = Readonly<{
   onAddToCart: () => void
 }>
 
-export function ProductCard({ name, category, price, stock, href, onAddToCart }: ProductCardProps) {
+export const ProductCard = ({ name, category, price, stock, href, onAddToCart }: ProductCardProps) => {
   const isSoldOut = stock === 0
 
   return (

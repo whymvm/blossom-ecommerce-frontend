@@ -9,7 +9,7 @@ type ProductGridProps = Readonly<{
   children?: ReactNode
 }>
 
-export function ProductGrid({ isLoading = false, children }: ProductGridProps) {
+export const ProductGrid = ({ isLoading = false, children }: ProductGridProps) => {
   return (
     <div aria-busy={isLoading} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {isLoading ? (

@@ -15,7 +15,7 @@ type CartItemProps = Readonly<{
   onRemove: () => void
 }>
 
-export function CartItem({ name, unitPrice, quantity, stock, href, onQuantityChange, onRemove }: CartItemProps) {
+export const CartItem = ({ name, unitPrice, quantity, stock, href, onQuantityChange, onRemove }: CartItemProps) => {
   return (
     <div className="flex gap-4 border-b border-gray-200 py-4">
       <ProductImage name={name} className="size-20 shrink-0" />
