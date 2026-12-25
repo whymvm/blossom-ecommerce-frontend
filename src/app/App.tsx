@@ -1,9 +1,13 @@
-function App() {
+import type { createBrowserRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { AuthProvider } from '@/features/auth/components/AuthProvider'
+
+type AppProps = Readonly<{ router: ReturnType<typeof createBrowserRouter> }>
+
+export const App = ({ router }: AppProps) => {
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-semibold">Blossom e-commerce</h1>
-    </main>
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   )
 }
-
-export default App

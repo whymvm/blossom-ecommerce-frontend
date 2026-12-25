@@ -10,9 +10,10 @@ type AuthTemplateProps = Readonly<{
 }>
 
 /** For sign in and sign up. */
-export function AuthTemplate({ title, children, footer }: AuthTemplateProps) {
+export const AuthTemplate = ({ title, children, footer }: AuthTemplateProps) => {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-sand p-6">
+      <title>{`${title} | Blossom`}</title>
       <div className="flex w-full max-w-md flex-col gap-8 rounded-panel bg-white p-6 shadow-panel sm:p-10">
         <Heading size={2}>{title}</Heading>
         {children}

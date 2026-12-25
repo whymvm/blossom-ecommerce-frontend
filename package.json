@@ -14,13 +14,11 @@
   "dependencies": {
     "@fontsource-variable/outfit": "^6.0.0",
     "@headlessui/react": "^2.2.10",
-    "@reduxjs/toolkit": "^2.17.0",
     "@tailwindcss/vite": "^4.3.5",
     "clsx": "^2.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
-    "react-redux": "^9.3.2",
     "react-router": "^8.5.5",
     "tailwindcss": "^4.3.5"
   },
