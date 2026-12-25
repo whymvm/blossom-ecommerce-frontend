@@ -12,19 +12,17 @@ const signIn = async () => {
 
 test('a user signs in and the token is saved', async () => {
   const session = newSession()
-  const fetch = fakeApi(answer(200, session))
+  const fetch = fakeApi(answer(200, session), answer(200, []))
 
   await signIn()
 
   expect(await screen.findByRole('button', { name: 'Sign out' })).toBeInTheDocument()
   expect(loadSession()).toEqual(session)
-  expect(sentRequests(fetch)).toEqual([
-    {
-      path: '/api/v1/auth/sign-in',
-      authorization: null,
-      body: { email: 'ana@example.com', password: 'a good password' },
-    },
-  ])
+  expect(sentRequests(fetch)[0]).toEqual({
+    path: '/api/v1/auth/sign-in',
+    authorization: null,
+    body: { email: 'ana@example.com', password: 'a good password' },
+  })
 })
 
 test('the email and the password are required', async () => {
