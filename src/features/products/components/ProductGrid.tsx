@@ -3,11 +3,8 @@ import { Skeleton } from '@/components/atoms/Skeleton'
 
 const skeletons = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
 
-type ProductGridProps = Readonly<{
-  isLoading?: boolean
-  /** The `ProductCard` list. */
-  children?: ReactNode
-}>
+/** It is loading, or it has the `ProductCard` list. Never both. */
+type ProductGridProps = Readonly<{ isLoading: true; children?: never } | { isLoading?: false; children: ReactNode }>
 
 export const ProductGrid = ({ isLoading = false, children }: ProductGridProps) => {
   return (

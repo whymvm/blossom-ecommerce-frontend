@@ -6,7 +6,14 @@ const NO_ANSWER = 'We cannot connect to the server. Try again in a few minutes.'
 export const TOKEN_REJECTED = 'token-rejected'
 
 /** The error codes that the app uses. The API has more, and those show only their message. */
-const ERROR_CODES = ['INVALID_FIELD', 'INVALID_CREDENTIALS', 'UNAUTHORIZED', 'EMAIL_ALREADY_IN_USE'] as const
+const ERROR_CODES = [
+  'BAD_REQUEST',
+  'INVALID_FIELD',
+  'INVALID_CREDENTIALS',
+  'UNAUTHORIZED',
+  'EMAIL_ALREADY_IN_USE',
+  'PRODUCT_NOT_FOUND',
+] as const
 
 type ErrorCode = (typeof ERROR_CODES)[number]
 

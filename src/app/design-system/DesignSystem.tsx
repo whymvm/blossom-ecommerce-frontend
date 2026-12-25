@@ -21,6 +21,7 @@ import { Header } from '@/components/organisms/Header'
 import { OrderCard } from '@/features/orders/components/OrderCard'
 import { ProductFilters } from '@/features/products/components/ProductFilters'
 import { ProductGrid } from '@/features/products/components/ProductGrid'
+import { noFilters } from '@/features/products/utils/filters'
 import { AuthTemplate } from '@/components/templates/AuthTemplate'
 import { ShopTemplate } from '@/components/templates/ShopTemplate'
 
@@ -40,13 +41,6 @@ const colors = [
   ['success', 'bg-success'],
   ['success-soft', 'bg-success-soft'],
 ]
-
-const categories = [
-  { value: 'ELECTRONICS', label: 'Electronics' },
-  { value: 'HOME', label: 'Home' },
-]
-
-const emptyFilters = { name: '', category: '', minPrice: '', maxPrice: '' }
 
 const doNothing = () => {}
 
@@ -80,7 +74,7 @@ const Frame = ({ name, children }: Readonly<{ name: string; children: ReactNode 
 /** Shows every component with example data. Only for development: it is not in the build. */
 export const DesignSystem = () => {
   const [quantity, setQuantity] = useState(2)
-  const [filters, setFilters] = useState(emptyFilters)
+  const [filters, setFilters] = useState(noFilters)
 
   const header = <Header cartCount={quantity} isSignedIn onSignOut={doNothing} />
   const cards = (
@@ -98,12 +92,7 @@ export const DesignSystem = () => {
     </>
   )
   const filterForm = (
-    <ProductFilters
-      values={filters}
-      categories={categories}
-      onChange={setFilters}
-      onClear={() => setFilters(emptyFilters)}
-    />
+    <ProductFilters values={filters} onSearch={setFilters} />
   )
   const cartItem = (
     <CartItem

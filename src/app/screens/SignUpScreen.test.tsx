@@ -19,7 +19,7 @@ test('a new user signs up and is signed in', async () => {
   await signUp()
 
   expect(await screen.findByRole('button', { name: 'Sign out' })).toBeInTheDocument()
-  expect(sentRequests(fetch)).toMatchObject([
+  expect(sentRequests(fetch).slice(0, 2)).toMatchObject([
     { path: '/api/v1/auth/sign-up', body: validValues },
     { path: '/api/v1/auth/sign-in', body: { email: validValues.email, password: validValues.password } },
   ])

@@ -6,7 +6,8 @@ import { routes } from '@/app/routes'
 
 /** Opens the real application on one page. */
 export const renderApp = (path: string) => {
-  render(<App router={createMemoryRouter(routes, { initialEntries: [path] })} />)
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
+  render(<App router={router} />)
 
-  return { user: userEvent.setup() }
+  return { user: userEvent.setup(), router }
 }

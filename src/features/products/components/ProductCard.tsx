@@ -12,7 +12,8 @@ type ProductCardProps = Readonly<{
   price: number
   stock: number
   href: string
-  onAddToCart: () => void
+  /** Without it, the card has no "Add to cart" button. */
+  onAddToCart?: () => void
 }>
 
 export const ProductCard = ({ name, category, price, stock, href, onAddToCart }: ProductCardProps) => {
@@ -35,9 +36,8 @@ export const ProductCard = ({ name, category, price, stock, href, onAddToCart }:
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold">{formatPrice(price)}</span>
-        {isSoldOut ? (
-          <Badge tone="danger">Out of stock</Badge>
-        ) : (
+        {isSoldOut && <Badge tone="danger">Out of stock</Badge>}
+        {!isSoldOut && onAddToCart && (
           <Button variant="secondary" className="z-10" aria-label={`Add to cart: ${name}`} onClick={onAddToCart}>
             Add to cart
           </Button>
