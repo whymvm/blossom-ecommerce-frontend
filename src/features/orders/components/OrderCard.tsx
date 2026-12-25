@@ -19,7 +19,7 @@ type OrderCardProps = Readonly<{
   total: number
 }>
 
-export function OrderCard({ createdAt, status, items, total }: OrderCardProps) {
+export const OrderCard = ({ createdAt, status, items, total }: OrderCardProps) => {
   const { label, tone } = statuses[status]
 
   return (

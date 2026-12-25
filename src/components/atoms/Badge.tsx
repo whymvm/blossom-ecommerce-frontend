@@ -11,7 +11,7 @@ export type BadgeTone = keyof typeof tones
 
 type BadgeProps = Readonly<{ tone?: BadgeTone; children: ReactNode }>
 
-export function Badge({ tone = 'neutral', children }: BadgeProps) {
+export const Badge = ({ tone = 'neutral', children }: BadgeProps) => {
   return (
     <span className={clsx('inline-flex rounded-full px-3 py-1 text-xs font-medium', tones[tone])}>{children}</span>
   )

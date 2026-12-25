@@ -4,7 +4,7 @@ import clsx from 'clsx'
 export type InputProps = Readonly<Omit<HeadlessInputProps, 'as' | 'className'> & { className?: string }>
 
 /** 16px text on phones, because iOS zooms the page on smaller inputs. */
-export function Input({ className, ...props }: InputProps) {
+export const Input = ({ className, ...props }: InputProps) => {
   return (
     <HeadlessInput
       {...props}

@@ -18,7 +18,7 @@ type ProductFiltersProps = Readonly<{
   onClear: () => void
 }>
 
-export function ProductFilters({ values, categories, priceError, onChange, onClear }: ProductFiltersProps) {
+export const ProductFilters = ({ values, categories, priceError, onChange, onClear }: ProductFiltersProps) => {
   return (
     <search aria-label="Product filters" className="flex flex-col gap-4">
       <TextField

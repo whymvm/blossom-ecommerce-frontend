@@ -4,7 +4,7 @@ import { Link as RouterLink } from 'react-router'
 
 export type LinkProps = Readonly<Omit<ComponentProps<typeof RouterLink>, 'to'> & { href: string }>
 
-export function Link({ href, ...props }: LinkProps) {
+export const Link = ({ href, ...props }: LinkProps) => {
   return (
     <DataInteractive>
       <RouterLink to={href} {...props} />

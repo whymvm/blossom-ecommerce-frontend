@@ -12,7 +12,7 @@ type HeaderProps = Readonly<{
 
 type NavigationProps = HeaderProps & Readonly<{ onNavigate?: () => void }>
 
-function Navigation({ cartCount, isSignedIn, onSignOut, onNavigate }: NavigationProps) {
+const Navigation = ({ cartCount, isSignedIn, onSignOut, onNavigate }: NavigationProps) => {
   return (
     <>
       <NavItem href="/products" onClick={onNavigate}>
@@ -39,7 +39,7 @@ function Navigation({ cartCount, isSignedIn, onSignOut, onNavigate }: Navigation
   )
 }
 
-export function Header(props: HeaderProps) {
+export const Header = (props: HeaderProps) => {
   return (
     <Disclosure as="header" className="border-b border-gray-200 bg-white">
       <div className="mx-auto flex max-w-page items-center justify-between px-6 py-4">

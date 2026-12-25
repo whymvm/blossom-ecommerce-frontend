@@ -4,7 +4,7 @@ import { NavLink } from 'react-router'
 type NavItemProps = Readonly<{ href: string; children: ReactNode; onClick?: () => void }>
 
 /** The router adds `aria-current="page"` to the link of the current page. */
-export function NavItem({ href, children, onClick }: NavItemProps) {
+export const NavItem = ({ href, children, onClick }: NavItemProps) => {
   return (
     <NavLink
       to={href}

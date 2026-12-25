@@ -11,7 +11,7 @@ type CartSummaryProps = Readonly<{
   onPlaceOrder: () => void
 }>
 
-export function CartSummary({ total, isLoading = false, error, onPlaceOrder }: CartSummaryProps) {
+export const CartSummary = ({ total, isLoading = false, error, onPlaceOrder }: CartSummaryProps) => {
   return (
     <section aria-label="Order summary" className="flex flex-col gap-6 rounded-panel bg-sand p-6">
       <Heading level={2} size={3}>

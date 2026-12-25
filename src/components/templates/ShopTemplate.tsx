@@ -15,7 +15,7 @@ const layouts = {
 
 type ShopTemplateProps = Readonly<{
   header: ReactNode
-  /** Leave it out when the content has its own `h1`, as in the product detail. */
+  /** Leave it out when the content has its own `h1` and `<title>`, as in the product detail. */
   title?: string
   layout?: keyof typeof layouts
   /** One child for each column. */
@@ -23,9 +23,10 @@ type ShopTemplateProps = Readonly<{
 }>
 
 /** For every screen with the header. On phones, all layouts have one column. */
-export function ShopTemplate({ header, title, layout = 'single', children }: ShopTemplateProps) {
+export const ShopTemplate = ({ header, title, layout = 'single', children }: ShopTemplateProps) => {
   return (
     <div className="min-h-dvh bg-white">
+      {title && <title>{`${title} | Blossom`}</title>}
       {header}
       <main className="mx-auto flex max-w-page flex-col gap-8 px-6 py-10">
         {title && <Heading size={2}>{title}</Heading>}

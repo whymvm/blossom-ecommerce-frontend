@@ -28,7 +28,7 @@ type ButtonProps = Readonly<
 >
 
 /** A link when it has an `href`, a button when not. In a form, use `type="submit"`. */
-export function Button({ variant = 'primary', className, children, ...props }: ButtonProps) {
+export const Button = ({ variant = 'primary', className, children, ...props }: ButtonProps) => {
   const classes = clsx(base, variants[variant], className)
 
   if (props.href !== undefined) {
