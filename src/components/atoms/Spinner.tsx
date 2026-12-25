@@ -1,0 +1,9 @@
+/** Only the drawing. The parent says in words what is loading. */
+export function Spinner() {
+  return (
+    <span
+      aria-hidden="true"
+      className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+    />
+  )
+}

@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'coverage', 'catalyst-ui-kit']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -17,6 +17,37 @@ export default defineConfig([
     ],
     languageOptions: {
       globals: globals.browser,
+    },
+  },
+  // Imports go one way: shared code -> features -> app.
+  {
+    files: ['src/{components,hooks,lib,types,utils}/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: ['**/features/**', '**/app/**'], message: 'Shared code cannot import from features or app.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/features/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: ['**/app/**'], message: 'A feature cannot import from app.' },
+            {
+              group: ['**/features/**', '../../**'],
+              message: 'A feature cannot import another feature. Inside a feature, use "./" or "../".',
+            },
+          ],
+        },
+      ],
     },
   },
 ])
