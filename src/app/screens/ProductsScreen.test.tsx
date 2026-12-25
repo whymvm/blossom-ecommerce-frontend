@@ -10,6 +10,7 @@ test('shows the products, with a link to each one', async () => {
 
   expect(screen.getByRole('status')).toHaveTextContent('Loading products')
   expect(await screen.findByRole('link', { name: 'Desk lamp' })).toHaveAttribute('href', '/products/lamp-1')
+  expect(screen.getByRole('img', { name: 'Desk lamp' })).toHaveAttribute('src', '/images/products/desk-lamp.webp')
   expect(screen.getByText('$39.90')).toBeInTheDocument()
   expect(screen.getByText('Out of stock')).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /add to cart/i })).not.toBeInTheDocument()
@@ -104,11 +105,20 @@ test('a link with a wrong filter shows a clear error', async () => {
 test.each([
   ['is not a list', {}],
   ['has an unknown category', [{ ...lamp, category: 'TOYS' }]],
+  ['has a wrong image', [{ ...lamp, imageUrl: 5 }]],
 ])('shows an error when the answer %s', async (_, data) => {
   fakeApi(answer(200, data))
   renderApp('/products')
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong')
+})
+
+test('works with an API that does not send the image', async () => {
+  fakeApi(answer(200, [{ ...lamp, imageUrl: undefined }]))
+  renderApp('/products')
+
+  expect(await screen.findByRole('link', { name: 'Desk lamp' })).toBeInTheDocument()
+  expect(screen.queryByRole('img')).not.toBeInTheDocument()
 })
 
 test('a signed-in user sees the products, and the token is not sent', async () => {

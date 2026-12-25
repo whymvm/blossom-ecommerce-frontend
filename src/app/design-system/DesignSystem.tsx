@@ -158,6 +158,7 @@ export const DesignSystem = () => {
           <Spinner />
           <Skeleton className="h-12 w-40" />
           <ProductImage name="Lamp" className="size-20" />
+          <ProductImage name="Desk lamp" imageUrl="/images/products/desk-lamp.webp" className="size-20" />
         </Example>
       </Section>
 

@@ -11,17 +11,18 @@ type ProductCardProps = Readonly<{
   category: string
   price: number
   stock: number
+  imageUrl?: string | null
   href: string
   /** Without it, the card has no "Add to cart" button. */
   onAddToCart?: () => void
 }>
 
-export const ProductCard = ({ name, category, price, stock, href, onAddToCart }: ProductCardProps) => {
+export const ProductCard = ({ name, category, price, stock, imageUrl, href, onAddToCart }: ProductCardProps) => {
   const isSoldOut = stock === 0
 
   return (
     <article className="relative flex flex-col gap-4 rounded-card border border-gray-200 bg-white p-4 transition-shadow hover:shadow-card">
-      <ProductImage name={name} />
+      <ProductImage name={name} imageUrl={imageUrl} />
       <div className="flex flex-1 flex-col gap-1">
         <Text>{category}</Text>
         <Heading level={3} size={4}>

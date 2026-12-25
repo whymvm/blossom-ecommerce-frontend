@@ -11,7 +11,12 @@ export const ProductsScreen = () => {
   const search = searchParams.toString()
 
   return (
-    <ShopTemplate header={<AppHeader />} title="Products" layout="aside-left">
+    <ShopTemplate
+      header={<AppHeader />}
+      banner={<img src="/images/banner.webp" alt="" className="h-32 w-full object-cover sm:h-56" />}
+      title="Products"
+      layout="aside-left"
+    >
       <ProductFilters
         values={readFilters(searchParams)}
         onSearch={(filters) => setSearchParams(toSearchParams(filters))}

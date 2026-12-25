@@ -50,12 +50,12 @@ const ProductError = ({ error, onRetry }: Readonly<{ error: ApiError; onRetry: (
 }
 
 const ProductInformation = ({ product }: Readonly<{ product: Product }>) => {
-  const { name, description, price, category, stock } = product
+  const { name, description, price, category, stock, imageUrl } = product
 
   return (
     <>
       <title>{`${name} | Blossom`}</title>
-      <ProductImage name={name} />
+      <ProductImage name={name} imageUrl={imageUrl} />
       <div className="flex flex-col items-start gap-4">
         <Badge>{categoryLabels[category]}</Badge>
         <Heading size={2}>{name}</Heading>
