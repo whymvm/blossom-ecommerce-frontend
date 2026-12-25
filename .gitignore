@@ -28,3 +28,6 @@ coverage
 .env
 .env.*
 !.env.example
+
+# Original Tailwind Plus kit: its license does not allow to share it
+catalyst-ui-kit
