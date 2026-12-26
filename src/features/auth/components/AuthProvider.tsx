@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
-import { loadSession, saveSession, type Session } from '@/lib/session'
+import { isAdminSession, loadSession, saveSession, type Session } from '@/lib/session'
 import { requestSignIn, type SignInValues } from '../api/authApi'
 import { AuthContext } from '../hooks/useAuth'
 import { useSignOutWhenTokenEnds } from '../hooks/useSignOutWhenTokenEnds'
@@ -25,7 +25,10 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   useSignOutWhenTokenEnds(session, signOut)
 
-  const auth = useMemo(() => ({ isSignedIn: session !== null, signIn, signOut }), [session, signIn, signOut])
+  const auth = useMemo(
+    () => ({ isSignedIn: session !== null, isAdmin: isAdminSession(session), signIn, signOut }),
+    [session, signIn, signOut],
+  )
 
   return <AuthContext value={auth}>{children}</AuthContext>
 }

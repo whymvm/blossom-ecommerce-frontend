@@ -12,6 +12,9 @@ export type Product = Readonly<{
   imageUrl?: string | null
 }>
 
+/** What the API needs to add or change a product. A `PUT` replaces all of it, also the image. */
+export type ProductData = Omit<Product, 'id'>
+
 const isOptionalText = (value: unknown) => value === undefined || value === null || typeof value === 'string'
 
 /** Checks data from outside, because TypeScript only checks our own code. */
@@ -47,4 +50,16 @@ export const requestProduct = async (id: string) => {
   if (!isProduct(data)) throw createWrongDataError()
 
   return data
+}
+
+export const requestNewProduct = (product: ProductData) => {
+  return request<void>('/products', { method: 'POST', body: product, needsToken: true })
+}
+
+export const requestProductChange = (id: string, product: ProductData) => {
+  return request<void>(`/products/${encodeURIComponent(id)}`, { method: 'PUT', body: product, needsToken: true })
+}
+
+export const requestProductDelete = (id: string) => {
+  return request<void>(`/products/${encodeURIComponent(id)}`, { method: 'DELETE', needsToken: true })
 }
