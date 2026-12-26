@@ -1,4 +1,4 @@
-import { ApiError, request } from '@/lib/apiClient'
+import { createWrongDataError, request } from '@/lib/apiClient'
 import { isCategory, type Category } from '../utils/categories'
 
 export type Product = Readonly<{
@@ -31,8 +31,6 @@ const isProduct = (data: unknown): data is Product =>
   'stock' in data &&
   typeof data.stock === 'number' &&
   (!('imageUrl' in data) || isOptionalText(data.imageUrl))
-
-const createWrongDataError = () => new ApiError({ detail: 'Something went wrong. Try again in a few minutes.' })
 
 /** `search` is the text after the "?" in the URL. The page and the API use the same filter names. */
 export const requestProducts = async (search: string) => {

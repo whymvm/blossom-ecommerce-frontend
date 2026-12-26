@@ -1,26 +1,14 @@
 import { formatDate, formatPrice } from '@/utils/format'
-import { Badge, type BadgeTone } from '@/components/atoms/Badge'
+import { Badge } from '@/components/atoms/Badge'
 import { Heading } from '@/components/atoms/Heading'
 import { Text } from '@/components/atoms/Text'
+import type { Order } from '../api/ordersApi'
+import { orderStatuses } from '../utils/statuses'
 
-type OrderStatus = 'PENDING' | 'PAID' | 'CANCELLED'
-
-const statuses: Record<OrderStatus, { label: string; tone: BadgeTone }> = {
-  PENDING: { label: 'Pending', tone: 'neutral' },
-  PAID: { label: 'Paid', tone: 'success' },
-  CANCELLED: { label: 'Cancelled', tone: 'danger' },
-}
-
-/** The same names as the orders API. */
-type OrderCardProps = Readonly<{
-  createdAt: string
-  status: OrderStatus
-  items: readonly Readonly<{ productId: string; productName: string; quantity: number; subtotal: number }>[]
-  total: number
-}>
+type OrderCardProps = Omit<Order, 'id'>
 
 export const OrderCard = ({ createdAt, status, items, total }: OrderCardProps) => {
-  const { label, tone } = statuses[status]
+  const { label, tone } = orderStatuses[status]
 
   return (
     <article className="rounded-card border border-gray-200 bg-white p-6">
