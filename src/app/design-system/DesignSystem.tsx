@@ -189,8 +189,14 @@ export const DesignSystem = () => {
           </div>
         </Example>
         <div className="grid items-start gap-6 lg:grid-cols-3">
-          <CartSummary total={79.8} onPlaceOrder={doNothing} />
-          <CartSummary total={79.8} error="There is not enough stock of Desk lamp." onPlaceOrder={doNothing} />
+          <CartSummary total={79.8} order={{ status: 'idle' }} isSignedIn canOrder onContinue={doNothing} />
+          <CartSummary
+            total={79.8}
+            order={{ status: 'failed', message: 'There is not enough stock. Check the products in your cart.' }}
+            isSignedIn
+            canOrder
+            onContinue={doNothing}
+          />
           <OrderCard
             createdAt="2026-12-25T15:00:00Z"
             status="PAID"
@@ -233,7 +239,7 @@ export const DesignSystem = () => {
         <Frame name="ShopTemplate, aside-right">
           <ShopTemplate header={header} title="Cart" layout="aside-right">
             {cartItem}
-            <CartSummary total={39.9 * quantity} onPlaceOrder={doNothing} />
+            <CartSummary total={39.9 * quantity} order={{ status: 'idle' }} isSignedIn canOrder onContinue={doNothing} />
           </ShopTemplate>
         </Frame>
       </Section>

@@ -13,9 +13,11 @@ const ERROR_CODES = [
   'UNAUTHORIZED',
   'EMAIL_ALREADY_IN_USE',
   'PRODUCT_NOT_FOUND',
+  'INSUFFICIENT_STOCK',
+  'VERSION_CONFLICT',
 ] as const
 
-type ErrorCode = (typeof ERROR_CODES)[number]
+export type ErrorCode = (typeof ERROR_CODES)[number]
 
 /** The error body of the API (problem JSON). */
 type Problem = { code?: string; detail?: string; errors?: Record<string, string> }

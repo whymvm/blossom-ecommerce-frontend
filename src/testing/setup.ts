@@ -9,4 +9,5 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.useRealTimers()
   sessionStorage.clear()
+  localStorage.clear()
 })

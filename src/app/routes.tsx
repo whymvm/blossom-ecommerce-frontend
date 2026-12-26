@@ -2,6 +2,7 @@ import { Navigate, type RouteObject } from 'react-router'
 import { SignedInRoute } from '@/features/auth/components/SignedInRoute'
 import { SignedOutRoute } from '@/features/auth/components/SignedOutRoute'
 import { RootLayout } from './RootLayout'
+import { CartScreen } from './screens/CartScreen'
 import { OrdersScreen } from './screens/OrdersScreen'
 import { ProductScreen } from './screens/ProductScreen'
 import { ProductsScreen } from './screens/ProductsScreen'
@@ -14,6 +15,7 @@ export const routes: RouteObject[] = [
     children: [
       { path: '/products', Component: ProductsScreen },
       { path: '/products/:id', Component: ProductScreen },
+      { path: '/cart', Component: CartScreen },
       {
         Component: SignedOutRoute,
         children: [

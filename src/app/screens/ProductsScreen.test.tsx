@@ -13,7 +13,7 @@ test('shows the products, with a link to each one', async () => {
   expect(screen.getByRole('img', { name: 'Desk lamp' })).toHaveAttribute('src', '/images/products/desk-lamp.webp')
   expect(screen.getByText('$39.90')).toBeInTheDocument()
   expect(screen.getByText('Out of stock')).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: /add to cart/i })).not.toBeInTheDocument()
+  expect(screen.getAllByRole('button', { name: /add to cart/i })).toHaveLength(1)
 })
 
 test('a search goes to the URL and to the API, without the empty filters', async () => {
