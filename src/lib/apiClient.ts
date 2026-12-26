@@ -37,6 +37,10 @@ export class ApiError extends Error {
   }
 }
 
+/** For an answer that does not have the data that the app needs. */
+export const createWrongDataError = () =>
+  new ApiError({ detail: 'Something went wrong. Try again in a few minutes.' })
+
 /** A GET has no body: the browser does not accept it. It needs no key, because it changes nothing. */
 type RequestOptions = (
   | { method?: 'GET'; body?: never; idempotencyKey?: never }

@@ -98,9 +98,8 @@ test('the user goes to sign in when the API rejects the token', async () => {
   saveSession(newSession())
   renderApp('/orders')
 
-  await act(() => expect(request('/orders', { needsToken: true })).rejects.toThrow('Sign in to use this resource'))
-
-  expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+  expect(loadSession()).toBeNull()
 })
 
 test('the token goes only to the endpoints that need it', async () => {
