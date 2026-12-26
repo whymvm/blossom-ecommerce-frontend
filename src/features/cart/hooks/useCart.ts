@@ -1,7 +1,7 @@
 import { createContext, useContext, type Dispatch } from 'react'
-import type { Cart, CartAction } from '../utils/cart'
+import type { CartAction, CartState } from '../utils/cart'
 
-type CartContextValue = Readonly<{ cart: Cart; dispatch: Dispatch<CartAction> }>
+type CartContextValue = CartState & Readonly<{ dispatch: Dispatch<CartAction> }>
 
 export const CartContext = createContext<CartContextValue | null>(null)
 

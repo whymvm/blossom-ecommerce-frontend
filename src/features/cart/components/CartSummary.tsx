@@ -8,7 +8,7 @@ type CartSummaryProps = Readonly<{
   total: number
   order: OrderState
   isSignedIn: boolean
-  /** False when a product in the cart has not enough stock. */
+  /** False when a product has not enough stock, and the cart was not sent before. */
   canOrder: boolean
   /** Places the order, or goes to sign in first. */
   onContinue: () => void

@@ -18,7 +18,7 @@ type CartDetailProps = Readonly<{
 
 /** Fills the two columns of the `aside-right` layout. */
 export const CartDetail = ({ products, order, isSignedIn, onContinue }: CartDetailProps) => {
-  const { cart, dispatch } = useCart()
+  const { cart, orderKey, dispatch } = useCart()
 
   const lines = Object.entries(cart).map(([productId, quantity]) => ({
     productId,
@@ -26,7 +26,9 @@ export const CartDetail = ({ products, order, isSignedIn, onContinue }: CartDeta
     product: products.find(({ id }) => id === productId),
   }))
   const total = lines.reduce((sum, { product, quantity }) => sum + (product?.price ?? 0) * quantity, 0)
-  const canOrder = lines.every(({ product, quantity }) => product !== undefined && quantity <= product.stock)
+  const hasStock = lines.every(({ product, quantity }) => product !== undefined && quantity <= product.stock)
+  // With a key, this cart was sent before. Maybe that order took the last units, so the API must decide.
+  const canOrder = hasStock || orderKey !== null
 
   return (
     <>

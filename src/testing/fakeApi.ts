@@ -28,6 +28,7 @@ export const sentRequests = (fetch: ReturnType<typeof fakeApi>) => {
   return fetch.mock.calls.map(([path, options]) => ({
     path,
     authorization: new Headers(options?.headers).get('Authorization'),
+    idempotencyKey: new Headers(options?.headers).get('Idempotency-Key'),
     body: options?.body ? JSON.parse(String(options.body)) : null,
   }))
 }

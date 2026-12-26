@@ -15,6 +15,8 @@ const ERROR_CODES = [
   'PRODUCT_NOT_FOUND',
   'INSUFFICIENT_STOCK',
   'VERSION_CONFLICT',
+  'DUPLICATE_ORDER',
+  'IDEMPOTENCY_KEY_REUSED',
 ] as const
 
 export type ErrorCode = (typeof ERROR_CODES)[number]
@@ -35,13 +37,16 @@ export class ApiError extends Error {
   }
 }
 
-/** A GET has no body: the browser does not accept it. */
-type RequestOptions = ({ method?: 'GET'; body?: never } | { method: 'POST'; body: unknown }) & {
+/** A GET has no body: the browser does not accept it. It needs no key, because it changes nothing. */
+type RequestOptions = (
+  | { method?: 'GET'; body?: never; idempotencyKey?: never }
+  | { method: 'POST'; body: unknown; idempotencyKey?: string }
+) & {
   /** The API answers 401 to an old token, even on the open paths. So send it only when the path needs it. */
   needsToken?: boolean
 }
 
-const createHeaders = (needsToken: boolean) => {
+const createHeaders = ({ needsToken, idempotencyKey }: RequestOptions) => {
   const headers = new Headers({ 'Content-Type': 'application/json' })
   const session = needsToken ? loadSession() : null
 
@@ -49,15 +54,19 @@ const createHeaders = (needsToken: boolean) => {
     headers.set('Authorization', `${session.tokenType} ${session.accessToken}`)
   }
 
+  if (idempotencyKey) {
+    headers.set('Idempotency-Key', idempotencyKey)
+  }
+
   return headers
 }
 
-const send = async (path: string, { method = 'GET', body, needsToken = false }: RequestOptions) => {
+const send = async (path: string, options: RequestOptions) => {
   try {
     return await fetch(`/api/v1${path}`, {
-      method,
-      headers: createHeaders(needsToken),
-      body: JSON.stringify(body),
+      method: options.method ?? 'GET',
+      headers: createHeaders(options),
+      body: JSON.stringify(options.body),
     })
   } catch {
     throw new ApiError(null)
