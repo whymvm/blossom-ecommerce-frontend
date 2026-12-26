@@ -1,0 +1,58 @@
+/*
+ * Brand values, measured on https://www.blossom.com on 2026-12-25.
+ * Change the brand here: the components only use these names.
+ * "initial" removes the default Tailwind values, so nobody uses a color outside the brand.
+ */
+@theme {
+  /* The site uses a commercial font. Outfit is a close free font (OFL license). */
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #001d3d;
+  --color-coral: #dc634b;
+  --color-sand: #efeeed;
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f3f6f9;
+  --color-gray-200: #e0e6ed;
+  --color-gray-300: #bcccde;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-success: #064e3b;
+  --color-success-soft: #d1fae5;
+
+  --text-*: initial;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 20px;
+  --text-h3-mobile: 22px;
+  --text-h3-mobile--line-height: 26px;
+  --text-h3: 34px;
+  --text-h3--line-height: 38px;
+  --text-h2-mobile: 26px;
+  --text-h2-mobile--line-height: 25px;
+  --text-h2: 40px;
+  --text-h2--line-height: 42px;
+  --text-h1-mobile: 42px;
+  --text-h1-mobile--line-height: 42px;
+  --text-h1: 56px;
+  --text-h1--line-height: 56px;
+
+  --radius-*: initial;
+  --radius-tile: 8px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  --shadow-*: initial;
+  --shadow-card: 0 14px 40px -18px rgb(0 29 61 / 0.1);
+  --shadow-panel: 0 12px 40px 0 rgb(15 23 42 / 0.16);
+
+  --container-page: 1340px;
+}

@@ -1,0 +1,26 @@
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+
+    gzip on;
+    gzip_types text/css text/javascript application/javascript;
+
+    # The API. With a variable, Nginx looks for the address again when the backend restarts.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+    location /api/ {
+        set $backend ${BACKEND_URL};
+        proxy_pass $backend;
+        proxy_set_header Host $http_host;
+    }
+
+    # The names of these files change when their content changes, so the browser can keep them.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # The pages of the app, like /orders, are not files. React Router reads the path.
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri /index.html;
+    }
+}
