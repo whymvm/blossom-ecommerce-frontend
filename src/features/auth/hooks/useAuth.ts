@@ -3,6 +3,8 @@ import type { SignInValues } from '../api/authApi'
 
 type Auth = {
   isSignedIn: boolean
+  /** Only to show or hide things. The API checks the role in each request. */
+  isAdmin: boolean
   signIn: (values: SignInValues) => Promise<void>
   signOut: () => void
 }

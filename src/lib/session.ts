@@ -35,6 +35,20 @@ export const loadSession = (): Session | null => {
   return isSession(data) && !hasEnded(data) ? data : null
 }
 
+/** The role is in the middle part of the token (JWT). The app only reads it: the API checks the signature. */
+const readRole = (token: string): unknown => {
+  try {
+    const claims = token.split('.')[1].replaceAll('-', '+').replaceAll('_', '/')
+
+    return JSON.parse(atob(claims)).role
+  } catch {
+    return null
+  }
+}
+
+export const isAdminSession = (session: Session | null) =>
+  session !== null && readRole(session.accessToken) === 'ADMIN'
+
 export const saveSession = (session: Session | null) => {
   if (session) {
     sessionStorage.setItem(KEY, JSON.stringify(session))

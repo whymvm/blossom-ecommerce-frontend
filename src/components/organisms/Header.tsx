@@ -7,12 +7,13 @@ import { NavItem } from '@/components/molecules/NavItem'
 type HeaderProps = Readonly<{
   cartCount: number
   isSignedIn: boolean
+  isAdmin: boolean
   onSignOut: () => void
 }>
 
 type NavigationProps = HeaderProps & Readonly<{ onNavigate?: () => void }>
 
-const Navigation = ({ cartCount, isSignedIn, onSignOut, onNavigate }: NavigationProps) => {
+const Navigation = ({ cartCount, isSignedIn, isAdmin, onSignOut, onNavigate }: NavigationProps) => {
   return (
     <>
       <NavItem href="/products" onClick={onNavigate}>
@@ -21,6 +22,11 @@ const Navigation = ({ cartCount, isSignedIn, onSignOut, onNavigate }: Navigation
       {isSignedIn && (
         <NavItem href="/orders" onClick={onNavigate}>
           Orders
+        </NavItem>
+      )}
+      {isAdmin && (
+        <NavItem href="/admin/products" onClick={onNavigate}>
+          Admin
         </NavItem>
       )}
       <NavItem href="/cart" onClick={onNavigate}>

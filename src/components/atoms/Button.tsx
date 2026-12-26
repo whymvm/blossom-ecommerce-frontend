@@ -10,6 +10,7 @@ const base =
 const variants = {
   primary: 'border-transparent bg-navy text-white data-hover:bg-navy/80',
   secondary: 'border-gray-300 bg-white text-navy data-hover:bg-gray-50',
+  danger: 'border-transparent bg-danger text-white data-hover:bg-danger/90',
   plain: 'border-transparent text-navy data-hover:bg-gray-100',
 }
 

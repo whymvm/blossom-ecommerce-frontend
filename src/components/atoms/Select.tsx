@@ -8,7 +8,7 @@ export const Select = ({ className, ...props }: SelectProps) => {
     <span className={clsx('relative block', className)}>
       <HeadlessSelect
         {...props}
-        className="block h-12 w-full appearance-none rounded-control bg-gray-100 pr-10 pl-3 text-base font-medium text-gray-600 focus:bg-gray-200 focus:outline-2 focus:outline-coral data-disabled:cursor-not-allowed data-disabled:opacity-50 sm:text-sm"
+        className="block h-12 w-full appearance-none rounded-control bg-gray-100 pr-10 pl-3 text-base font-medium text-gray-600 focus:bg-gray-200 focus:outline-2 focus:outline-coral data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:bg-danger-soft sm:text-sm"
       />
       <svg
         aria-hidden="true"

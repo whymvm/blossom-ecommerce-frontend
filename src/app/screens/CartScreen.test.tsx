@@ -76,6 +76,7 @@ test('a signed-in user places the order, and the cart is empty again', async () 
   await waitFor(() => expect(loadCart().cart).toEqual({}))
   expect(sentRequests(fetch)[1]).toEqual({
     path: '/api/v1/orders',
+    method: 'POST',
     authorization: 'Bearer token-1',
     idempotencyKey: expect.stringMatching(UUID),
     body: {

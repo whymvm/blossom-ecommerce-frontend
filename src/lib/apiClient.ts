@@ -13,6 +13,7 @@ const ERROR_CODES = [
   'UNAUTHORIZED',
   'EMAIL_ALREADY_IN_USE',
   'PRODUCT_NOT_FOUND',
+  'PRODUCT_IN_USE',
   'INSUFFICIENT_STOCK',
   'VERSION_CONFLICT',
   'DUPLICATE_ORDER',
@@ -41,10 +42,12 @@ export class ApiError extends Error {
 export const createWrongDataError = () =>
   new ApiError({ detail: 'Something went wrong. Try again in a few minutes.' })
 
-/** A GET has no body: the browser does not accept it. It needs no key, because it changes nothing. */
+/** A GET has no body: the browser does not accept it. Only a POST needs a key: to repeat the others is safe. */
 type RequestOptions = (
   | { method?: 'GET'; body?: never; idempotencyKey?: never }
   | { method: 'POST'; body: unknown; idempotencyKey?: string }
+  | { method: 'PUT'; body: unknown; idempotencyKey?: never }
+  | { method: 'DELETE'; body?: never; idempotencyKey?: never }
 ) & {
   /** The API answers 401 to an old token, even on the open paths. So send it only when the path needs it. */
   needsToken?: boolean

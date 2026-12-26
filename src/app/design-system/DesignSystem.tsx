@@ -8,13 +8,16 @@ import { Select } from '@/components/atoms/Select'
 import { Skeleton } from '@/components/atoms/Skeleton'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
+import { Textarea } from '@/components/atoms/Textarea'
 import { TextLink } from '@/components/atoms/TextLink'
 import { Alert } from '@/components/molecules/Alert'
+import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
 import { CartItem } from '@/features/cart/components/CartItem'
 import { EmptyState } from '@/components/molecules/EmptyState'
 import { ProductCard } from '@/features/products/components/ProductCard'
 import { QuantityPicker } from '@/components/molecules/QuantityPicker'
 import { SelectField } from '@/components/molecules/SelectField'
+import { TextareaField } from '@/components/molecules/TextareaField'
 import { TextField } from '@/components/molecules/TextField'
 import { CartSummary } from '@/features/cart/components/CartSummary'
 import { Header } from '@/components/organisms/Header'
@@ -75,8 +78,10 @@ const Frame = ({ name, children }: Readonly<{ name: string; children: ReactNode 
 export const DesignSystem = () => {
   const [quantity, setQuantity] = useState(2)
   const [filters, setFilters] = useState(noFilters)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const closeDialog = () => setIsDialogOpen(false)
 
-  const header = <Header cartCount={quantity} isSignedIn onSignOut={doNothing} />
+  const header = <Header cartCount={quantity} isSignedIn isAdmin={false} onSignOut={doNothing} />
   const cards = (
     <>
       <ProductCard name="Desk lamp" category="Home" price={39.9} stock={8} href="/products/1" onAddToCart={doNothing} />
@@ -138,16 +143,18 @@ export const DesignSystem = () => {
         <Example name="Button">
           <Button>Primary</Button>
           <Button variant="secondary">Secondary</Button>
+          <Button variant="danger">Danger</Button>
           <Button variant="plain">Plain</Button>
           <Button disabled>Disabled</Button>
           <Button isLoading>Loading</Button>
         </Example>
-        <Example name="Input and Select">
+        <Example name="Input, Select and Textarea">
           <Input aria-label="Example input" placeholder="Placeholder" className="max-w-xs" />
           <Input aria-label="Wrong input" invalid defaultValue="Wrong value" className="max-w-xs" />
           <Select aria-label="Example select" className="w-full max-w-xs">
             <option>First option</option>
           </Select>
+          <Textarea aria-label="Example textarea" placeholder="Placeholder" className="max-w-xs" />
         </Example>
         <Example name="Badge">
           <Badge>Neutral</Badge>
@@ -169,11 +176,22 @@ export const DesignSystem = () => {
           <SelectField label="Category">
             <option>All categories</option>
           </SelectField>
+          <TextareaField label="Description" />
         </div>
         <Alert action={<Button variant="secondary">Try again</Button>}>We could not load the products.</Alert>
         <Alert tone="success">Your order was created.</Alert>
         <Example name="QuantityPicker">
           <QuantityPicker label="Desk lamp" value={quantity} max={8} onChange={setQuantity} />
+        </Example>
+        <Example name="ConfirmDialog">
+          <Button variant="secondary" onClick={() => setIsDialogOpen(true)}>
+            Open the dialog
+          </Button>
+          {isDialogOpen && (
+            <ConfirmDialog title="Delete Desk lamp?" confirmLabel="Delete" onConfirm={closeDialog} onCancel={closeDialog}>
+              You cannot undo this.
+            </ConfirmDialog>
+          )}
         </Example>
         {cartItem}
         <EmptyState title="Your cart is empty" action={<Button href="/products">See products</Button>} />
@@ -181,7 +199,7 @@ export const DesignSystem = () => {
 
       <Section title="Organisms">
         <Frame name="Header, signed out">
-          <Header cartCount={0} isSignedIn={false} onSignOut={doNothing} />
+          <Header cartCount={0} isSignedIn={false} isAdmin={false} onSignOut={doNothing} />
         </Frame>
         <Example name="ProductGrid, loading">
           <div className="w-full">

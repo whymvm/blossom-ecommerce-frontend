@@ -5,7 +5,7 @@ import { TextField } from '@/components/molecules/TextField'
 import type { SignInValues } from '../api/authApi'
 import { useAuth } from '../hooks/useAuth'
 import { signInRules } from '../utils/rules'
-import { showApiError } from '../utils/showApiError'
+import { showApiError } from '@/utils/showApiError'
 
 export const SignInForm = () => {
   const { signIn } = useAuth()

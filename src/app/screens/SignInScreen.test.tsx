@@ -20,6 +20,7 @@ test('a user signs in and the token is saved', async () => {
   expect(loadSession()).toEqual(session)
   expect(sentRequests(fetch)[0]).toEqual({
     path: '/api/v1/auth/sign-in',
+    method: 'POST',
     authorization: null,
     idempotencyKey: null,
     body: { email: 'ana@example.com', password: 'a good password' },
