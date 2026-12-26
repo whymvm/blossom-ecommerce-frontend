@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import { loadCart, saveCart } from '@/features/cart/utils/savedCart'
 import { saveSession } from '@/lib/session'
 import { answer, fakeApi, newSession, sentRequests } from '@/testing/fakeApi'
@@ -6,6 +6,8 @@ import { lamp, shoes } from '@/testing/products'
 import { renderApp } from '@/testing/renderApp'
 
 const mug = { ...lamp, id: 'mug-1', name: 'Coffee mug', price: 10, stock: 3 }
+
+const UUID = /^[0-9a-f-]{36}$/
 
 const summary = () => within(screen.getByRole('region', { name: 'Order summary' }))
 
@@ -33,7 +35,7 @@ test('the detail adds a product until there is no more stock', async () => {
   await user.click(button)
 
   expect(button).toBeDisabled()
-  expect(loadCart()).toEqual({ 'lamp-1': 2 })
+  expect(loadCart().cart).toEqual({ 'lamp-1': 2 })
 })
 
 test('the detail of a product with no stock has no button', async () => {
@@ -45,7 +47,7 @@ test('the detail of a product with no stock has no button', async () => {
 })
 
 test('the user changes quantities and removes products', async () => {
-  saveCart({ 'lamp-1': 1, 'mug-1': 2 })
+  saveCart({ cart: { 'lamp-1': 1, 'mug-1': 2 }, orderKey: null })
   fakeApi(answer(200, [lamp, mug]))
   const { user } = renderApp('/cart')
 
@@ -56,7 +58,7 @@ test('the user changes quantities and removes products', async () => {
   expect(mugQuantity.getByRole('button', { name: 'Add one' })).toBeDisabled()
   await user.click(screen.getByRole('button', { name: 'Remove Coffee mug' }))
   expect(summary().getByText('$39.90')).toBeInTheDocument()
-  expect(loadCart()).toEqual({ 'lamp-1': 1 })
+  expect(loadCart().cart).toEqual({ 'lamp-1': 1 })
   await user.click(screen.getByRole('button', { name: 'Remove Desk lamp' }))
 
   expect(screen.getByRole('heading', { name: 'Your cart is empty' })).toBeInTheDocument()
@@ -64,17 +66,18 @@ test('the user changes quantities and removes products', async () => {
 
 test('a signed-in user places the order, and the cart is empty again', async () => {
   saveSession(newSession())
-  saveCart({ 'lamp-1': 2, 'mug-1': 1 })
+  saveCart({ cart: { 'lamp-1': 2, 'mug-1': 1 }, orderKey: null })
   const fetch = fakeApi(answer(200, [lamp, mug]), answer(201, {}))
   const { user } = renderApp('/cart')
 
   await user.click(await screen.findByRole('button', { name: 'Place order' }))
 
   expect(await screen.findByText('Thank you. We have your order.')).toBeInTheDocument()
-  await waitFor(() => expect(loadCart()).toEqual({}))
+  await waitFor(() => expect(loadCart().cart).toEqual({}))
   expect(sentRequests(fetch)[1]).toEqual({
     path: '/api/v1/orders',
     authorization: 'Bearer token-1',
+    idempotencyKey: expect.stringMatching(UUID),
     body: {
       items: [
         { productId: 'lamp-1', quantity: 2 },
@@ -86,7 +89,7 @@ test('a signed-in user places the order, and the cart is empty again', async () 
 
 test('a double click sends one order, and the cart cannot change while it is sent', async () => {
   saveSession(newSession())
-  saveCart({ 'lamp-1': 2 })
+  saveCart({ cart: { 'lamp-1': 2 }, orderKey: null })
   const fetch = fakeApi(answer(200, [lamp]))
   const { user } = renderApp('/cart')
   const button = await screen.findByRole('button', { name: 'Place order' })
@@ -100,7 +103,7 @@ test('a double click sends one order, and the cart cannot change while it is sen
 })
 
 test('a user with no session signs in and comes back to the same cart', async () => {
-  saveCart({ 'lamp-1': 2 })
+  saveCart({ cart: { 'lamp-1': 2 }, orderKey: null })
   const fetch = fakeApi(answer(200, [lamp]), answer(200, newSession()), answer(200, [lamp]))
   const { user } = renderApp('/cart')
 
@@ -116,7 +119,7 @@ test('a user with no session signs in and comes back to the same cart', async ()
 
 test('when the stock is not enough, the cart shows the new stock', async () => {
   saveSession(newSession())
-  saveCart({ 'lamp-1': 5 })
+  saveCart({ cart: { 'lamp-1': 5 }, orderKey: null })
   fakeApi(
     answer(200, [lamp]),
     answer(409, { code: 'INSUFFICIENT_STOCK', detail: 'Product lamp-1 has 2 units, but 5 were requested' }),
@@ -128,9 +131,10 @@ test('when the stock is not enough, the cart shows the new stock', async () => {
 
   expect(await screen.findByText('Only 2 in stock')).toBeInTheDocument()
   expect(screen.getByRole('alert')).toHaveTextContent('There is not enough stock')
-  expect(screen.getByRole('button', { name: 'Place order' })).toBeDisabled()
+  // The cart was sent before, so the API decides on the next try.
+  expect(screen.getByRole('button', { name: 'Place order' })).toBeEnabled()
   await user.click(screen.getByRole('button', { name: 'Remove one' }))
-  expect(loadCart()).toEqual({ 'lamp-1': 2 })
+  expect(loadCart().cart).toEqual({ 'lamp-1': 2 })
   expect(screen.getByRole('button', { name: 'Place order' })).toBeEnabled()
 })
 
@@ -139,7 +143,7 @@ test.each([
   ['PRODUCT_NOT_FOUND', 404, 'A product is not for sale anymore'],
 ])('%s shows a clear message and loads the products again', async (code, status, message) => {
   saveSession(newSession())
-  saveCart({ 'lamp-1': 1 })
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
   const fetch = fakeApi(answer(200, [lamp]), answer(status, { code, detail: 'Technical text' }), answer(200, [lamp]))
   const { user } = renderApp('/cart')
 
@@ -147,12 +151,12 @@ test.each([
 
   expect(await screen.findByRole('alert')).toHaveTextContent(message)
   expect(fetch).toHaveBeenCalledTimes(3)
-  expect(loadCart()).toEqual({ 'lamp-1': 1 })
+  expect(loadCart().cart).toEqual({ 'lamp-1': 1 })
 })
 
 test('with no network, the order fails and the cart stays', async () => {
   saveSession(newSession())
-  saveCart({ 'lamp-1': 1 })
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
   fakeApi(answer(200, [lamp]), new TypeError('Failed to fetch'))
   const { user } = renderApp('/cart')
 
@@ -160,24 +164,24 @@ test('with no network, the order fails and the cart stays', async () => {
 
   expect(await screen.findByRole('alert')).toHaveTextContent('We cannot connect to the server')
   expect(screen.getByRole('button', { name: 'Place order' })).toBeEnabled()
-  expect(loadCart()).toEqual({ 'lamp-1': 1 })
+  expect(loadCart().cart).toEqual({ 'lamp-1': 1 })
 })
 
 test('when the API rejects the token, the user can sign in again', async () => {
   saveSession(newSession())
-  saveCart({ 'lamp-1': 1 })
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
   fakeApi(answer(200, [lamp]), answer(401, { code: 'UNAUTHORIZED', detail: 'Sign in to use this resource' }))
   const { user } = renderApp('/cart')
 
   await user.click(await screen.findByRole('button', { name: 'Place order' }))
 
   expect(await screen.findByRole('button', { name: 'Sign in to place the order' })).toBeEnabled()
-  expect(loadCart()).toEqual({ 'lamp-1': 1 })
+  expect(loadCart().cart).toEqual({ 'lamp-1': 1 })
 })
 
 test('sold out and deleted products must leave the cart before the order', async () => {
   saveSession(newSession())
-  saveCart({ 'lamp-1': 1, 'shoes-1': 1, 'deleted-1': 1 })
+  saveCart({ cart: { 'lamp-1': 1, 'shoes-1': 1, 'deleted-1': 1 }, orderKey: null })
   fakeApi(answer(200, [lamp, shoes]))
   const { user } = renderApp('/cart')
 
@@ -191,11 +195,104 @@ test('sold out and deleted products must leave the cart before the order', async
 })
 
 test('an error of the products has a button to try again', async () => {
-  saveCart({ 'lamp-1': 1 })
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
   fakeApi(new TypeError('Failed to fetch'), answer(200, [lamp]))
   const { user } = renderApp('/cart')
 
   await user.click(await screen.findByRole('button', { name: 'Try again' }))
 
   expect(await screen.findByRole('link', { name: 'Desk lamp' })).toBeInTheDocument()
+})
+
+const noNetwork = () => new TypeError('Failed to fetch')
+
+/** The key of each order that the application sent. */
+const sentKeys = (fetch: ReturnType<typeof fakeApi>) =>
+  sentRequests(fetch)
+    .filter(({ path }) => path === '/api/v1/orders')
+    .map(({ idempotencyKey }) => idempotencyKey)
+
+test('a new try sends the same key', async () => {
+  saveSession(newSession())
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
+  const fetch = fakeApi(answer(200, [lamp]), noNetwork(), answer(201, {}))
+  const { user } = renderApp('/cart')
+
+  await user.click(await screen.findByRole('button', { name: 'Place order' }))
+  await screen.findByRole('alert')
+  await user.click(screen.getByRole('button', { name: 'Place order' }))
+  await screen.findByText('Thank you. We have your order.')
+
+  const [firstKey, secondKey] = sentKeys(fetch)
+  expect(firstKey).toMatch(UUID)
+  expect(secondKey).toBe(firstKey)
+  // The next cart starts with no key.
+  await waitFor(() => expect(loadCart()).toEqual({ cart: {}, orderKey: null }))
+})
+
+test('after a refresh, the same key is sent, also when the first try took the last units', async () => {
+  saveSession(newSession())
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
+  const soldOutLamp = { ...lamp, stock: 0 }
+  const fetch = fakeApi(answer(200, [lamp]), noNetwork(), answer(200, [soldOutLamp]), answer(201, {}))
+  const { user } = renderApp('/cart')
+  await user.click(await screen.findByRole('button', { name: 'Place order' }))
+  await screen.findByRole('alert')
+
+  cleanup()
+  renderApp('/cart')
+  await user.click(await screen.findByRole('button', { name: 'Place order' }))
+  await screen.findByText('Thank you. We have your order.')
+
+  const [firstKey, secondKey] = sentKeys(fetch)
+  expect(firstKey).toMatch(UUID)
+  expect(secondKey).toBe(firstKey)
+})
+
+test('a changed cart sends a new key', async () => {
+  saveSession(newSession())
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
+  const fetch = fakeApi(answer(200, [lamp]), noNetwork(), answer(201, {}))
+  const { user } = renderApp('/cart')
+
+  await user.click(await screen.findByRole('button', { name: 'Place order' }))
+  await screen.findByRole('alert')
+  await user.click(screen.getByRole('button', { name: 'Add one' }))
+  await user.click(screen.getByRole('button', { name: 'Place order' }))
+  await screen.findByText('Thank you. We have your order.')
+
+  const [firstKey, secondKey] = sentKeys(fetch)
+  expect(secondKey).toMatch(UUID)
+  expect(secondKey).not.toBe(firstKey)
+})
+
+test('when the first try is not finished, the next try sends the same key', async () => {
+  saveSession(newSession())
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
+  const fetch = fakeApi(answer(200, [lamp]), answer(409, { code: 'DUPLICATE_ORDER' }), answer(201, {}))
+  const { user } = renderApp('/cart')
+
+  await user.click(await screen.findByRole('button', { name: 'Place order' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('We are still working on your order')
+  await user.click(screen.getByRole('button', { name: 'Place order' }))
+  await screen.findByText('Thank you. We have your order.')
+
+  const [firstKey, secondKey] = sentKeys(fetch)
+  expect(secondKey).toBe(firstKey)
+})
+
+test('when the key belongs to a different order, the next try sends a new key', async () => {
+  saveSession(newSession())
+  saveCart({ cart: { 'lamp-1': 1 }, orderKey: null })
+  const fetch = fakeApi(answer(200, [lamp]), answer(422, { code: 'IDEMPOTENCY_KEY_REUSED' }), answer(201, {}))
+  const { user } = renderApp('/cart')
+
+  await user.click(await screen.findByRole('button', { name: 'Place order' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('We already have an order from you')
+  await user.click(screen.getByRole('button', { name: 'Place order' }))
+  await screen.findByText('Thank you. We have your order.')
+
+  const [firstKey, secondKey] = sentKeys(fetch)
+  expect(secondKey).toMatch(UUID)
+  expect(secondKey).not.toBe(firstKey)
 })

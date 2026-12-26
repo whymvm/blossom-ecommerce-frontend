@@ -13,6 +13,13 @@ const productsChanged: Partial<Record<ErrorCode, string>> = {
   VERSION_CONFLICT: 'Another person bought one of these products at the same time. Try again.',
 }
 
+/** With these errors, the API knows the key from another try. */
+const keyWasUsed: Partial<Record<ErrorCode, string>> = {
+  DUPLICATE_ORDER: 'We are still working on your order. Wait a moment and try again. You will get only one order.',
+  IDEMPOTENCY_KEY_REUSED:
+    'We already have an order from you with other products or quantities. To place this order too, try again.',
+}
+
 type PlaceOrderOptions = Readonly<{
   onPlaced: () => void | Promise<void>
   /** Loads the products again, to show the new stock. */
@@ -20,23 +27,30 @@ type PlaceOrderOptions = Readonly<{
 }>
 
 export const usePlaceOrder = ({ onPlaced, onProductsChanged }: PlaceOrderOptions) => {
-  const { cart, dispatch } = useCart()
+  const { cart, orderKey, dispatch } = useCart()
   const [order, setOrder] = useState<OrderState>({ status: 'idle' })
 
   const showError = (error: unknown) => {
     if (!(error instanceof ApiError)) throw error
 
-    const message = error.code && productsChanged[error.code]
+    const { code } = error
+    const message = code && (productsChanged[code] ?? keyWasUsed[code])
     setOrder({ status: 'failed', message: message ?? error.message })
 
-    if (message) onProductsChanged()
+    if (code && productsChanged[code]) onProductsChanged()
+    // This key can never work for this cart. The next try gets a new one.
+    if (code === 'IDEMPOTENCY_KEY_REUSED') dispatch({ type: 'setOrderKey', orderKey: null })
   }
 
   const placeOrder = async () => {
+    // A new try sends the same key. The key is created here and not in the reducer, because a reducer must be pure.
+    const key = orderKey ?? crypto.randomUUID()
+
+    dispatch({ type: 'setOrderKey', orderKey: key })
     setOrder({ status: 'sending' })
 
     try {
-      await requestOrder(cart)
+      await requestOrder(cart, key)
     } catch (error) {
       showError(error)
       return

@@ -7,11 +7,11 @@ type CartProviderProps = Readonly<{ children: ReactNode }>
 
 /** Keeps the cart and shares it with all the components inside. Read and change it with `useCart`. */
 export const CartProvider = ({ children }: CartProviderProps) => {
-  const [cart, dispatch] = useReducer(cartReducer, null, loadCart)
+  const [state, dispatch] = useReducer(cartReducer, null, loadCart)
 
-  useEffect(() => saveCart(cart), [cart])
+  useEffect(() => saveCart(state), [state])
 
-  const value = useMemo(() => ({ cart, dispatch }), [cart])
+  const value = useMemo(() => ({ ...state, dispatch }), [state])
 
   return <CartContext value={value}>{children}</CartContext>
 }
