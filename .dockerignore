@@ -1,0 +1,19 @@
+# Secrets: they must never be in the image
+.env
+.env.*
+*.local
+
+# Created again inside the image
+node_modules
+dist
+coverage
+
+# Not needed to build the app
+.git
+.github
+.idea
+.vscode
+.DS_Store
+catalyst-ui-kit
+Dockerfile
+/*.md
