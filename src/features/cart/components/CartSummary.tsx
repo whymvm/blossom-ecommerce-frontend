@@ -2,16 +2,19 @@ import { formatPrice } from '@/utils/format'
 import { Button } from '@/components/atoms/Button'
 import { Heading } from '@/components/atoms/Heading'
 import { Alert } from '@/components/molecules/Alert'
+import type { OrderState } from '../hooks/usePlaceOrder'
 
 type CartSummaryProps = Readonly<{
   total: number
-  isLoading?: boolean
-  /** For example, when there is not enough stock. */
-  error?: string
-  onPlaceOrder: () => void
+  order: OrderState
+  isSignedIn: boolean
+  /** False when a product in the cart has not enough stock. */
+  canOrder: boolean
+  /** Places the order, or goes to sign in first. */
+  onContinue: () => void
 }>
 
-export const CartSummary = ({ total, isLoading = false, error, onPlaceOrder }: CartSummaryProps) => {
+export const CartSummary = ({ total, order, isSignedIn, canOrder, onContinue }: CartSummaryProps) => {
   return (
     <section aria-label="Order summary" className="flex flex-col gap-6 rounded-panel bg-sand p-6">
       <Heading level={2} size={3}>
@@ -21,9 +24,9 @@ export const CartSummary = ({ total, isLoading = false, error, onPlaceOrder }: C
         <span>Total</span>
         <span>{formatPrice(total)}</span>
       </p>
-      {error && <Alert>{error}</Alert>}
-      <Button isLoading={isLoading} disabled={total === 0} onClick={onPlaceOrder}>
-        Place order
+      {order.status === 'failed' && <Alert>{order.message}</Alert>}
+      <Button isLoading={order.status === 'sending'} disabled={!canOrder} onClick={onContinue}>
+        {isSignedIn ? 'Place order' : 'Sign in to place the order'}
       </Button>
     </section>
   )

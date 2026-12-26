@@ -10,9 +10,12 @@ import { ProductGrid } from './ProductGrid'
 type ProductResultsProps = Readonly<{
   /** The filters, as they are in the URL. Use it also as the `key`. */
   search: string
+  /** The quantity of each product in the cart, by product id. */
+  cart: Readonly<Record<string, number>>
+  onAddToCart: (productId: string) => void
 }>
 
-export const ProductResults = ({ search }: ProductResultsProps) => {
+export const ProductResults = ({ search, cart, onAddToCart }: ProductResultsProps) => {
   const { state, retry } = useLoad(requestProducts, search)
 
   switch (state.status) {
@@ -51,6 +54,8 @@ export const ProductResults = ({ search }: ProductResultsProps) => {
               stock={stock}
               imageUrl={imageUrl}
               href={`/products/${id}`}
+              quantityInCart={cart[id] ?? 0}
+              onAddToCart={() => onAddToCart(id)}
             />
           ))}
         </ProductGrid>
